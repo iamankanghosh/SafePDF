@@ -10,8 +10,8 @@ type Tab = 'images' | 'pdf' | 'merge';
 
 const TABS: { id: Tab; label: string; icon: string; desc: string }[] = [
   { id: 'images', label: 'Image Compressor', icon: '🖼️', desc: 'JPEG, PNG, WebP, GIF' },
-  { id: 'pdf', label: 'PDF Compressor', icon: '📄', desc: 'Reduce PDF size' },
-  { id: 'merge', label: 'Merge PDFs', icon: '🔗', desc: 'Combine multiple PDFs' },
+  { id: 'pdf',    label: 'PDF Compressor',   icon: '📄', desc: 'Reduce PDF size' },
+  { id: 'merge',  label: 'Merge PDFs',        icon: '🔗', desc: 'Combine multiple PDFs' },
 ];
 
 export default function Home() {
@@ -27,28 +27,46 @@ export default function Home() {
         <Header />
 
         <main style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px 80px' }}>
-          {/* Tab bar */}
+
+          {/* ── Tab bar ── */}
           <div style={{
-            display: 'flex', gap: 6,
-            background: 'rgba(10,10,15,0.8)',
+            background: 'var(--surface)',
             backdropFilter: 'blur(20px)',
             border: '1px solid var(--border)',
-            borderRadius: 16, padding: 6,
+            borderRadius: 16,
+            padding: 6,
             marginBottom: 24,
-            overflowX: 'auto',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(3, 1fr)',
+            gap: 6,
           }}>
             {TABS.map(t => (
               <button
                 key={t.id}
                 className={`tab-btn${tab === t.id ? ' active' : ''}`}
                 onClick={() => setTab(t.id)}
-                style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 20px', whiteSpace: 'nowrap', flex: '1 1 0', justifyContent: 'center' }}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 4,
+                  padding: '12px 8px',
+                  width: '100%',
+                }}
               >
-                <span style={{ fontSize: 18 }}>{t.icon}</span>
-                <div style={{ textAlign: 'left' }}>
-                  <div style={{ fontSize: 13, fontWeight: 700 }}>{t.label}</div>
-                  <div style={{ fontSize: 11, color: 'var(--text3)', fontFamily: 'DM Sans, sans-serif', fontWeight: 400 }}>{t.desc}</div>
-                </div>
+                <span style={{ fontSize: 22, lineHeight: 1 }}>{t.icon}</span>
+                <span style={{ fontSize: 12, fontWeight: 700, lineHeight: 1.2, textAlign: 'center' }}>{t.label}</span>
+                <span style={{
+                  fontSize: 10,
+                  color: tab === t.id ? 'var(--text2)' : 'var(--text3)',
+                  fontFamily: 'DM Sans, sans-serif',
+                  fontWeight: 400,
+                  textAlign: 'center',
+                  lineHeight: 1.2,
+                }}>
+                  {t.desc}
+                </span>
               </button>
             ))}
           </div>
@@ -56,8 +74,8 @@ export default function Home() {
           {/* Tab content */}
           <div key={tab} className="animate-in">
             {tab === 'images' && <ImageCompressor />}
-            {tab === 'pdf' && <PDFCompressor />}
-            {tab === 'merge' && <PDFMerger />}
+            {tab === 'pdf'    && <PDFCompressor />}
+            {tab === 'merge'  && <PDFMerger />}
           </div>
         </main>
 
